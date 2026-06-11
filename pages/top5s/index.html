@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sensenepal — Top 5's of Nepal</title>
+    <meta name="description" content="Vote for your favorites - Movies, Music, Destinations, Food, and Personalities">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="top5s.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>Sensenepal</h1>
+                <div class="flag-stripes">
+                    <span class="red"></span>
+                    <span class="blue"></span>
+                </div>
+            </div>
+            <div class="auth-buttons">
+                <button id="signupBtn" class="btn-outline-sm">Sign Up</button>
+                <button id="loginBtn" class="btn-primary-sm">Log in</button>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../../index.html">Explore</a></li>
+                <li><a href="#" class="active">Top 5's</a></li>
+                <li><a href="#" id="planNavBtn">Plan my Trip</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="top5s-hero">
+        <div class="hero-content">
+            <div class="hero-icon">🏆</div>
+            <h1>Top 5's of Nepal</h1>
+            <p>You decide what's best. Vote once per week. Earn points.</p>
+        </div>
+    </section>
+
+    <!-- User Stats Bar -->
+    <div class="user-stats-bar" id="userStatsBar" style="display: none;">
+        <div class="user-greeting">
+            <span>👋 Welcome, <span id="userName"></span>!</span>
+            <span class="points-badge" id="pointsBadge">0 pts</span>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+
+    <!-- Category Tabs (Horizontal Scroll) -->
+    <div class="category-tabs">
+        <button class="tab-btn active" data-category="movie">🎬 Movies</button>
+        <button class="tab-btn" data-category="music">🎵 Music</button>
+        <button class="tab-btn" data-category="destination">🏔️ Destinations</button>
+        <button class="tab-btn" data-category="food">🍽️ Food</button>
+        <button class="tab-btn" data-category="personality">🌟 Personality</button>
+        <button class="tab-btn" data-category="book">📚 Books</button>
+        <button class="tab-btn" data-category="place">📍 Places</button>
+        <button class="tab-btn" data-category="hotel">🏨 Hotels</button>
+    </div>
+
+    <!-- Week Info -->
+    <div class="week-info">
+        <div class="week-date" id="weekDate">Loading...</div>
+        <div class="countdown" id="countdown">Resets in: --d --h --m</div>
+    </div>
+
+    <!-- Top 5 Rankings Container -->
+    <div class="top5s-container" id="top5sContainer">
+        <div class="loading-spinner">🌀 Loading this week's Top 5...</div>
+    </div>
+
+    <!-- Voting Rules & Rewards -->
+    <section class="voting-info">
+        <div class="info-card">
+            <div class="info-icon">🗳️</div>
+            <h3>How it works</h3>
+            <p>Each week, new Top 5 lists drop. Vote for your favorites. Your votes shape the rankings.</p>
+        </div>
+        <div class="info-card">
+            <div class="info-icon">✨</div>
+            <h3>Your Rewards</h3>
+            <ul>
+                <li>🗳️ <strong>10 points</strong> per vote</li>
+                <li>🏆 <strong>100 points</strong> = 10% discount on Merch</li>
+                <li>🎟️ <strong>250 points</strong> = Exclusive meet-up</li>
+                <li>✈️ <strong>500 points</strong> = Free guided day tour</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <div class="info-icon">💡</div>
+            <h3>Missing something?</h3>
+            <p>Don't see your favorite? Add it to the 6th spot!</p>
+            <button id="suggestBtn" class="suggest-btn">✨ Suggest a Top ✨</button>
+        </div>
+    </section>
+
+    <!-- Suggest Modal -->
+    <div id="suggestModal" class="modal">
+        <div class="modal-content">
+            <span class="close-suggest">&times;</span>
+            <div class="suggest-hero">
+                <div class="suggest-icon">💡</div>
+                <h3>Suggest a Top</h3>
+                <p>Don't see your favorite? Add it to the list!</p>
+            </div>
+            <form id="suggestForm">
+                <select id="suggestCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="movie">🎬 Movies</option>
+                    <option value="music">🎵 Music</option>
+                    <option value="destination">🏔️ Destinations</option>
+                    <option value="food">🍽️ Food</option>
+                    <option value="personality">🌟 Personality</option>
+                    <option value="book">📚 Books</option>
+                    <option value="place">📍 Places</option>
+                    <option value="hotel">🏨 Hotels</option>
+                </select>
+                <input type="text" id="suggestName" placeholder="Name of the movie/song/place..." required>
+                <textarea id="suggestReason" placeholder="Why should this be in Top 5? (optional)" rows="3"></textarea>
+                <button type="submit" class="btn-primary">Submit Suggestion →</button>
+            </form>
+            <p class="suggest-note">Suggestions are reviewed weekly. If selected, you earn 50 bonus points!</p>
+        </div>
+    </div>
+
+    <!-- Auth Modals -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content"><span class="close">&times;</span><h3>Join Sensenepal</h3><form id="signupForm"><input type="text" placeholder="Full Name" id="fullname" required><input type="email" placeholder="Email" id="email" required><input type="password" placeholder="Password" id="password" required><button type="submit" class="btn-primary">Sign Up</button></form></div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content"><span class="close">&times;</span><h3>Welcome Back</h3><form id="loginForm"><input type="email" placeholder="Email" id="loginEmail" required><input type="password" placeholder="Password" id="loginPassword" required><button type="submit" class="btn-primary">Log in</button></form></div>
+    </div>
+
+    <!-- Plan Trip Modal -->
+    <div id="planModal" class="modal">
+        <div class="modal-content modal-plan"><span class="close-plan">&times;</span><div class="plan-hero"><div class="plan-hero-icon">🗺️</div><h2>Plan Your Nepal Trip</h2><p>Tell us when you're coming</p></div><form id="planForm"><div class="plan-slider-group"><label>How many days? <span id="daysLabel">7 days</span></label><input type="range" id="tripDays" min="3" max="21" value="7" step="1"></div><div class="plan-month-group"><label>When are you coming?</label><div class="month-grid" id="monthGrid"><div class="month-card" data-month="1">Jan</div><div class="month-card" data-month="2">Feb</div><div class="month-card" data-month="3">Mar</div><div class="month-card" data-month="4">Apr</div><div class="month-card" data-month="5">May</div><div class="month-card" data-month="6">Jun</div><div class="month-card" data-month="7">Jul</div><div class="month-card" data-month="8">Aug</div><div class="month-card" data-month="9">Sep</div><div class="month-card active" data-month="10">Oct</div><div class="month-card" data-month="11">Nov</div><div class="month-card" data-month="12">Dec</div></div></div><div class="plan-interest-group"><label>What interests you?</label><div class="interest-chips"><button type="button" class="interest-chip" data-interest="adventure">🏔️ Adventure</button><button type="button" class="interest-chip" data-interest="nature">🌿 Nature</button><button type="button" class="interest-chip" data-interest="festivals">🎉 Festivals</button><button type="button" class="interest-chip" data-interest="heritage">🛕 Heritage</button><button type="button" class="interest-chip" data-interest="lifestyle">👥 Lifestyle</button></div></div><input type="hidden" id="startDate"><input type="hidden" id="endDate"><input type="hidden" id="interestsInput"><button type="submit" class="btn-primary plan-submit">✨ Get Recommendations</button></form></div>
+    </div>
+
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="top5s.js"></script>
+</body>
+</html>

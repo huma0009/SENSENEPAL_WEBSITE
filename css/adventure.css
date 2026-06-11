@@ -1,0 +1,264 @@
+/* Adventure Page Specific Styles */
+
+.adventure-hero {
+    background: linear-gradient(135deg, #1a3a2a 0%, #0d261a 100%);
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--cream);
+    position: relative;
+}
+
+.adventure-hero:before {
+    content: '⛰️ 🏔️ ⛰️';
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    font-size: 2rem;
+    opacity: 0.1;
+}
+
+.filter-bar {
+    background: var(--warm-sand);
+    padding: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--espresso);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background: var(--mustard);
+    border-color: var(--mustard);
+}
+
+.filter-btn.active {
+    background: var(--burnt-orange);
+    color: white;
+    border-color: var(--burnt-orange);
+}
+
+.search-input {
+    padding: 0.5rem 1rem;
+    border-radius: 40px;
+    border: 1px solid #ddd;
+    width: 200px;
+    font-family: inherit;
+}
+
+.adventure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.adventure-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.adventure-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.intensity-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 0.2rem 0.8rem;
+    border-radius: 40px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: white;
+}
+
+.intensity-easy { background: #2A9D8F; }
+.intensity-moderate { background: #E9C46A; color: #2B2D2A; }
+.intensity-hard { background: #E76F51; }
+.intensity-extreme { background: #C1121F; }
+
+.card-content {
+    padding: 1.2rem;
+}
+
+.card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--espresso);
+}
+
+.card-desc {
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 0.8rem;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--teal);
+    border-top: 1px solid #eee;
+    padding-top: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+/* Modal Large (for adventure details) */
+.modal-large {
+    max-width: 700px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.adventure-detail {
+    padding: 0.5rem;
+}
+
+.detail-header {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.detail-image {
+    width: 200px;
+    height: 150px;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.detail-title h2 {
+    margin-bottom: 0.25rem;
+}
+
+.detail-title h2:after {
+    display: none;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.info-card {
+    background: var(--warm-sand);
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.info-card h4 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--burnt-orange);
+    margin-bottom: 0.5rem;
+}
+
+.info-card p {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.agencies-list {
+    margin-top: 1.5rem;
+}
+
+.agency-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.agency-name {
+    font-weight: 600;
+}
+
+.agency-link {
+    color: var(--burnt-orange);
+    text-decoration: none;
+    font-size: 0.85rem;
+    border: 1px solid var(--burnt-orange);
+    padding: 0.3rem 0.8rem;
+    border-radius: 40px;
+    transition: all 0.2s;
+}
+
+.agency-link:hover {
+    background: var(--burnt-orange);
+    color: white;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 3rem;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filter-group {
+        justify-content: center;
+    }
+    .adventure-grid {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+    }
+}

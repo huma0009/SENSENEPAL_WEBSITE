@@ -1,0 +1,283 @@
+/* Heritage Page Styles */
+
+.heritage-hero {
+    background: linear-gradient(135deg, #8B4513 0%, #5C2E0B 100%);
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--cream);
+    position: relative;
+}
+
+.heritage-hero:before {
+    content: '🛕 🕉️ 🏰';
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    font-size: 2rem;
+    opacity: 0.15;
+}
+
+.unesco-banner {
+    background: var(--mustard);
+    color: var(--espresso);
+    padding: 0.8rem;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+}
+
+.unesco-icon {
+    font-size: 1.2rem;
+}
+
+.filter-bar {
+    background: var(--warm-sand);
+    padding: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--espresso);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background: var(--mustard);
+    border-color: var(--mustard);
+}
+
+.filter-btn.active {
+    background: var(--burnt-orange);
+    color: white;
+    border-color: var(--burnt-orange);
+}
+
+.unesco-select, .region-select, .search-input {
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    border: 1px solid #ddd;
+    font-family: inherit;
+    background: white;
+}
+
+.heritage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.heritage-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.heritage-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.heritage-card-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.type-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 0.2rem 0.8rem;
+    border-radius: 40px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: rgba(0,0,0,0.7);
+    color: white;
+}
+
+.unesco-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    padding: 0.2rem 0.6rem;
+    border-radius: 40px;
+    font-size: 0.65rem;
+    background: var(--mustard);
+    color: var(--espresso);
+    font-weight: 600;
+}
+
+.heritage-card-content {
+    padding: 1.2rem;
+}
+
+.heritage-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: var(--espresso);
+}
+
+.heritage-card-location {
+    font-size: 0.75rem;
+    color: var(--burnt-orange);
+    margin-bottom: 0.5rem;
+}
+
+.heritage-card-desc {
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+.heritage-card-era {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.7rem;
+    background: var(--warm-sand);
+    padding: 0.2rem 0.6rem;
+    border-radius: 40px;
+}
+
+/* Modal Detail Styles */
+.heritage-detail {
+    padding: 0.5rem;
+}
+
+.detail-header {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.detail-image {
+    width: 200px;
+    height: 150px;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.detail-title h2 {
+    margin-bottom: 0.25rem;
+}
+
+.detail-title h2:after {
+    display: none;
+}
+
+.detail-badges {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.info-card {
+    background: var(--warm-sand);
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.info-card h4 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--burnt-orange);
+    margin-bottom: 0.5rem;
+}
+
+.info-card p {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.spiritual-quote {
+    background: var(--espresso);
+    color: var(--cream);
+    text-align: center;
+    padding: 2rem;
+    font-style: italic;
+}
+
+.spiritual-quote p {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.spiritual-quote span {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 3rem;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .heritage-grid {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+    .detail-header {
+        flex-direction: column;
+    }
+    .detail-image {
+        width: 100%;
+        height: 180px;
+    }
+}

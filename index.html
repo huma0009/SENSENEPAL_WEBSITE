@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sensenepal | Explore Nepal</title>
+    <meta name="description" content="Interactive map of Nepal - Adventure, Nature, Heritage, Festivals. Plan your trip with Top 5 Recommendations.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Swiper Carousel CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ========================================
+         HEADER
+    ========================================= -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="/">
+                    <h1>Sensenepal</h1>
+                    <div class="flag-stripes">
+                        <span class="red"></span>
+                        <span class="blue"></span>
+                    </div>
+                </a>
+            </div>
+            <nav class="primary-nav">
+                <ul>
+                    <li><a href="/" class="active">Explore</a></li>
+                    <li><a href="pages/top5s/">Top 5 Recs</a></li>
+                    <li><a href="#" id="planNavBtn">Plan my Trip</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="subscribeBtn" class="btn-outline">Subscribe</button>
+                <button id="loginBtn" class="btn-primary">Log in</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================
+         CAROUSEL - Magazine Style
+    ========================================= -->
+    <section class="carousel-section">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="slide-media">
+                        <img src="assets/images/carousel/adventure.jpg" alt="Adventure in Nepal">
+                    </div>
+                    <div class="slide-caption">
+                        <span class="slide-category">Adventure</span>
+                        <h3>Trekking the Annapurna Circuit</h3>
+                        <p>Experience the world's most diverse trekking route</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slide-media">
+                        <img src="assets/images/carousel/nature.gif" alt="Nature in Nepal">
+                    </div>
+                    <div class="slide-caption">
+                        <span class="slide-category">Nature</span>
+                        <h3>Chitwan's Wild Elephants</h3>
+                        <p>Jungle safaris and one-horned rhinos</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slide-media">
+                        <img src="assets/images/carousel/heritage.jpg" alt="Heritage in Nepal">
+                    </div>
+                    <div class="slide-caption">
+                        <span class="slide-category">Heritage</span>
+                        <h3>Kathmandu's Living Goddess</h3>
+                        <p>UNESCO sites and ancient traditions</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slide-media">
+                        <img src="assets/images/carousel/festivals.gif" alt="Festivals in Nepal">
+                    </div>
+                    <div class="slide-caption">
+                        <span class="slide-category">Festivals</span>
+                        <h3>Holi - Festival of Colors</h3>
+                        <p>Celebrate spring in Pokhara</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         MAIN 2-COLUMN LAYOUT
+         Left: Map (70%) | Right: Sidebar (30%)
+    ========================================= -->
+    <div class="main-layout">
+        
+        <!-- LEFT COLUMN - MAP -->
+        <div class="map-column">
+            <div class="map-container">
+                <div id="nepal-map"></div>
+            </div>
+            <div class="map-note">
+                <span>🗺️ 137 locations • Click any pin to explore</span>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN - SIDEBAR -->
+        <div class="sidebar-column">
+            
+            <!-- Top 5 Recommendations Card -->
+            <div class="sidebar-card top5-card">
+                <div class="card-header">
+                    <h3>🏆 Top 5 Recommendations</h3>
+                    <a href="pages/top5s/" class="view-link">View all →</a>
+                </div>
+                <div class="top5-list">
+                    <div class="top5-item" data-category="movie">
+                        <span class="top5-rank">1</span>
+                        <div class="top5-info">
+                            <span class="top5-cat">Movies</span>
+                            <span class="top5-name">Pashupati Prasad 2</span>
+                        </div>
+                        <button class="vote-mini" title="Vote">↑</button>
+                    </div>
+                    <div class="top5-item" data-category="music">
+                        <span class="top5-rank">2</span>
+                        <div class="top5-info">
+                            <span class="top5-cat">Music</span>
+                            <span class="top5-name">Hawa Jastai</span>
+                        </div>
+                        <button class="vote-mini" title="Vote">↑</button>
+                    </div>
+                    <div class="top5-item" data-category="destination">
+                        <span class="top5-rank">3</span>
+                        <div class="top5-info">
+                            <span class="top5-cat">Destinations</span>
+                            <span class="top5-name">Upper Mustang</span>
+                        </div>
+                        <button class="vote-mini" title="Vote">↑</button>
+                    </div>
+                    <div class="top5-item" data-category="food">
+                        <span class="top5-rank">4</span>
+                        <div class="top5-info">
+                            <span class="top5-cat">Food</span>
+                            <span class="top5-name">Momo</span>
+                        </div>
+                        <button class="vote-mini" title="Vote">↑</button>
+                    </div>
+                    <div class="top5-item" data-category="personality">
+                        <span class="top5-rank">5</span>
+                        <div class="top5-info">
+                            <span class="top5-cat">Personality</span>
+                            <span class="top5-name">Sajjan Raj Vaidya</span>
+                        </div>
+                        <button class="vote-mini" title="Vote">↑</button>
+                    </div>
+                </div>
+                <div class="top5-footer">
+                    <button id="suggestTop5Btn" class="suggest-btn">✨ Suggest your Top →</button>
+                </div>
+            </div>
+
+            <!-- Plan My Trip Card -->
+            <div class="sidebar-card plantrip-card">
+                <div class="card-header">
+                    <h3>🗺️ Plan my Trip</h3>
+                </div>
+                <div class="plantrip-form">
+                    <div class="date-group">
+                        <div class="form-field">
+                            <label>From</label>
+                            <input type="date" id="planStartDate" value="2026-10-01">
+                        </div>
+                        <div class="form-field">
+                            <label>To</label>
+                            <input type="date" id="planEndDate" value="2026-10-15">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label>Interests</label>
+                        <div class="interest-buttons">
+                            <button class="interest-mini" data-interest="adventure" title="Adventure">🏔️</button>
+                            <button class="interest-mini" data-interest="nature" title="Nature">🌿</button>
+                            <button class="interest-mini" data-interest="heritage" title="Heritage">🛕</button>
+                            <button class="interest-mini" data-interest="festivals" title="Festivals">🎉</button>
+                            <button class="interest-mini" data-interest="lifestyle" title="Lifestyle">👥</button>
+                        </div>
+                    </div>
+                    <button id="planTripSidebarBtn" class="plan-btn">Get Recommendations →</button>
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <!-- ========================================
+         EXPLORE BY CATEGORIES (GIF + Icon)
+    ========================================= -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore by Category</h2>
+                <p>Discover Nepal through your interests</p>
+            </div>
+            <div class="categories-grid">
+                <a href="pages/adventure.html" class="category-card">
+                    <div class="category-gif" style="background-image: url('assets/images/categories/adventure.gif');"></div>
+                    <div class="category-icon">🏔️</div>
+                    <h3>Adventure</h3>
+                    <p>Trek, raft, fly, climb</p>
+                </a>
+                <a href="pages/nature.html" class="category-card">
+                    <div class="category-gif" style="background-image: url('assets/images/categories/nature.gif');"></div>
+                    <div class="category-icon">🌿</div>
+                    <h3>Nature</h3>
+                    <p>Parks, lakes, mountains</p>
+                </a>
+                <a href="pages/heritage.html" class="category-card">
+                    <div class="category-gif" style="background-image: url('assets/images/categories/heritage.gif');"></div>
+                    <div class="category-icon">🛕</div>
+                    <h3>Heritage</h3>
+                    <p>Temples, durbar squares</p>
+                </a>
+                <a href="pages/festivals.html" class="category-card">
+                    <div class="category-gif" style="background-image: url('assets/images/categories/festivals.gif');"></div>
+                    <div class="category-icon">🎉</div>
+                    <h3>Festivals</h3>
+                    <p>Celebrations, events</p>
+                </a>
+                <a href="pages/lifestyle.html" class="category-card">
+                    <div class="category-gif" style="background-image: url('assets/images/categories/lifestyle.gif');"></div>
+                    <div class="category-icon">👥</div>
+                    <h3>Lifestyle</h3>
+                    <p>Culture, food, people</p>
+                </a>
+                <a href="pages/sports.html" class="category-card">
+                    <div class="category-gif" style="background-image: url('assets/images/categories/sports.gif');"></div>
+                    <div class="category-icon">⚽</div>
+                    <h3>Sports</h3>
+                    <p>Football, cricket, climbing</p>
+                </a>
+                <a href="pages/entertainment.html" class="category-card">
+                    <div class="category-gif" style="background-image: url('assets/images/categories/entertainment.gif');"></div>
+                    <div class="category-icon">🎬</div>
+                    <h3>Entertainment</h3>
+                    <p>Movies, music, nightlife</p>
+                </a>
+                <a href="pages/literature.html" class="category-card">
+                    <div class="category-gif" style="background-image: url('assets/images/categories/literature.gif');"></div>
+                    <div class="category-icon">📖</div>
+                    <h3>Literature</h3>
+                    <p>Books, writers, festivals</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER
+    ========================================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Sensenepal</h3>
+                    <p>Explore Nepal, your way.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="pages/adventure.html">Adventure</a></li>
+                        <li><a href="pages/nature.html">Nature</a></li>
+                        <li><a href="pages/heritage.html">Heritage</a></li>
+                        <li><a href="pages/festivals.html">Festivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>More</h4>
+                    <ul>
+                        <li><a href="pages/top5s/">Top 5 Recs</a></li>
+                        <li><a href="#" id="planFooterBtn">Plan my Trip</a></li>
+                        <li><a href="feature.html">Feature</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Join</h4>
+                    <ul>
+                        <li><a href="#" id="subscribeFooterBtn">Subscribe</a></li>
+                        <li><a href="#" id="loginFooterBtn">Log in</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensenepal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         MODALS
+    ========================================= -->
+    <!-- Subscribe Modal -->
+    <div id="subscribeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Subscribe to Sensenepal</h3>
+            <p>Get weekly travel inspiration, hidden gems, and exclusive guides.</p>
+            <form id="subscribeForm">
+                <input type="text" placeholder="Full Name" id="subName" required>
+                <input type="email" placeholder="Email" id="subEmail" required>
+                <button type="submit" class="btn-primary">Subscribe →</button>
+            </form>
+            <p class="modal-note">No spam. Unsubscribe anytime.</p>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Welcome Back</h3>
+            <form id="loginForm">
+                <input type="email" placeholder="Email" id="loginEmail" required>
+                <input type="password" placeholder="Password" id="loginPassword" required>
+                <button type="submit" class="btn-primary">Log in</button>
+            </form>
+            <p class="modal-note">Don't have an account? <a href="#" id="switchToSubscribe">Subscribe</a></p>
+        </div>
+    </div>
+
+    <!-- Plan Trip Modal (Full version) -->
+    <div id="planModal" class="modal">
+        <div class="modal-content modal-plan">
+            <span class="close-plan">&times;</span>
+            <div class="plan-hero">
+                <div class="plan-hero-icon">🗺️</div>
+                <h2>Plan Your Nepal Trip</h2>
+                <p>Tell us when you're coming</p>
+            </div>
+            <form id="planForm">
+                <div class="form-group">
+                    <label>How many days?</label>
+                    <input type="range" id="tripDays" min="3" max="21" value="7" step="1">
+                    <span id="daysLabel">7 days</span>
+                </div>
+                <div class="form-group">
+                    <label>When are you coming?</label>
+                    <div class="month-grid" id="monthGrid">
+                        <div class="month-card" data-month="1">Jan</div>
+                        <div class="month-card" data-month="2">Feb</div>
+                        <div class="month-card" data-month="3">Mar</div>
+                        <div class="month-card" data-month="4">Apr</div>
+                        <div class="month-card" data-month="5">May</div>
+                        <div class="month-card" data-month="6">Jun</div>
+                        <div class="month-card" data-month="7">Jul</div>
+                        <div class="month-card" data-month="8">Aug</div>
+                        <div class="month-card" data-month="9">Sep</div>
+                        <div class="month-card active" data-month="10">Oct</div>
+                        <div class="month-card" data-month="11">Nov</div>
+                        <div class="month-card" data-month="12">Dec</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>What interests you?</label>
+                    <div class="interest-chips">
+                        <button type="button" class="interest-chip" data-interest="adventure">🏔️ Adventure</button>
+                        <button type="button" class="interest-chip" data-interest="nature">🌿 Nature</button>
+                        <button type="button" class="interest-chip" data-interest="festivals">🎉 Festivals</button>
+                        <button type="button" class="interest-chip" data-interest="heritage">🛕 Heritage</button>
+                        <button type="button" class="interest-chip" data-interest="lifestyle">👥 Lifestyle</button>
+                    </div>
+                </div>
+                <input type="hidden" id="hiddenStartDate">
+                <input type="hidden" id="hiddenEndDate">
+                <input type="hidden" id="hiddenInterests">
+                <button type="submit" class="btn-primary plan-submit">✨ Get Recommendations</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Suggest Top 5 Modal -->
+    <div id="suggestTop5Modal" class="modal">
+        <div class="modal-content">
+            <span class="close-suggest">&times;</span>
+            <div class="suggest-hero">
+                <div class="suggest-icon">💡</div>
+                <h3>Suggest Your Top</h3>
+                <p>Don't see your favorite? Add it to the list!</p>
+            </div>
+            <form id="suggestTop5Form">
+                <select id="suggestCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="movie">🎬 Movies</option>
+                    <option value="music">🎵 Music</option>
+                    <option value="destination">🏔️ Destinations</option>
+                    <option value="food">🍽️ Food</option>
+                    <option value="personality">🌟 Personality</option>
+                    <option value="book">📚 Books</option>
+                    <option value="place">📍 Places</option>
+                    <option value="hotel">🏨 Hotels</option>
+                </select>
+                <input type="text" id="suggestName" placeholder="Name of the movie/song/place..." required>
+                <textarea id="suggestReason" placeholder="Why should this be in Top 5? (optional)" rows="3"></textarea>
+                <button type="submit" class="btn-primary">Submit Suggestion →</button>
+            </form>
+            <p class="suggest-note">Suggestions are reviewed weekly. If selected, you earn 50 bonus points!</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/map.js"></script>
+    
+    <!-- Initialize Carousel -->
+    <script>
+        var swiper = new Swiper('.mySwiper', {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            effect: 'slide',
+        });
+    </script>
+</body>
+</html>

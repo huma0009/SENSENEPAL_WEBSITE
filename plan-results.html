@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensenepal — Your Personalized Nepal Trip Plan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/plan-results.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Sensenepal</h1>
+            <div class="flag-stripes">
+                <span class="red"></span>
+                <span class="blue"></span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html#map-section">Explore Map</a></li>
+                <li><a href="pages/top5s/">Top 5's</a></li>
+                <li><a href="pages/awards/">Monthly Awards</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories ▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="pages/adventure.html">Adventure</a></li>
+                        <li><a href="pages/nature.html">Nature</a></li>
+                        <li><a href="pages/heritage.html">Heritage</a></li>
+                        <li><a href="pages/festivals.html">Festivals & Events</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button id="signupBtn" class="btn-outline">Sign Up</button>
+            <button id="loginBtn" class="btn-primary">Login</button>
+        </div>
+    </header>
+    <!-- Inspirational Banner -->
+    <div class="results-hero">
+        <div class="results-hero-content">
+            <div class="results-hero-icon">🏔️</div>
+            <h1>Your Nepal Adventure Awaits</h1>
+            <p>Based on your <span id="displayInterests"></span> journey</p>
+        </div>
+    </div>
+    <div id="resultsContainer" class="results-container">
+        <div class="loading-spinner">🌀 Loading your personalized trip plan...</div>
+    </div>
+
+    <footer>
+        <p>✌ Sensenepal — Your Nepal Journey Starts Here ✌</p>
+        <p>Plan smart. Travel safe.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/plan-results.js"></script>
+</body>
+</html>

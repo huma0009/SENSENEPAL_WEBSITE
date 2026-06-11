@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensenepal — Nature in Nepal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/nature.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Sensenepal</h1>
+            <div class="flag-stripes">
+                <span class="red"></span>
+                <span class="blue"></span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html#map-section">Explore Map</a></li>
+                <li><a href="top5s/">Top 5's</a></li>
+                <li><a href="awards/">Monthly Awards</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories ▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="adventure.html">Adventure</a></li>
+                        <li><a href="nature.html" class="active">Nature</a></li>
+                        <li><a href="heritage.html">Heritage</a></li>
+                        <li><a href="lifestyle.html">People & Lifestyle</a></li>
+                        <li><a href="festivals.html">Festivals & Events</a></li>
+                        <li><a href="sports.html">Sports</a></li>
+                        <li><a href="entertainment.html">Entertainment</a></li>
+                        <li><a href="literature.html">Literature</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button id="signupBtn" class="btn-outline">Sign Up</button>
+            <button id="loginBtn" class="btn-primary">Login</button>
+        </div>
+    </header>
+
+    <section class="nature-hero">
+        <div class="hero-content">
+            <div class="retro-badge">✦ 0.1% OF THE WORLD • 100% OF THE BEAUTY ✦</div>
+            <h1>Nature</h1>
+            <p>From the world's highest peaks to its most bio-diverse jungles — Nepal is nature's masterpiece.</p>
+        </div>
+    </section>
+
+    <!-- Nature Stats -->
+    <div class="nature-stats">
+        <div class="stat">
+            <span class="stat-number">8</span>
+            <span class="stat-label">World's Highest 8000m Peaks</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number">12</span>
+            <span class="stat-label">National Parks & Reserves</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number">6,000+</span>
+            <span class="stat-label">Plant Species</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number">900+</span>
+            <span class="stat-label">Bird Species</span>
+        </div>
+    </div>
+
+    <!-- Category Navigation -->
+    <div class="nature-nav">
+        <button class="nature-nav-btn active" data-category="all">All ✿</button>
+        <button class="nature-nav-btn" data-category="national-parks">🏞️ National Parks</button>
+        <button class="nature-nav-btn" data-category="mountains">🗻 Mountains & Peaks</button>
+        <button class="nature-nav-btn" data-category="rivers">💧 Rivers & Lakes</button>
+        <button class="nature-nav-btn" data-category="viewpoints">🌄 Viewpoints & Hills</button>
+        <button class="nature-nav-btn" data-category="hidden-gems">✨ Hidden Gems</button>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <div class="filter-group">
+            <span class="filter-label">Region:</span>
+            <select id="regionFilter" class="region-select">
+                <option value="all">All Nepal</option>
+                <option value="east">East Nepal</option>
+                <option value="central">Central Nepal</option>
+                <option value="west">West Nepal</option>
+                <option value="far-west">Far West Nepal</option>
+                <option value="trans-himalaya">Trans-Himalaya (Mustang/Dolpo)</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <span class="filter-label">Search:</span>
+            <input type="text" id="searchInput" placeholder="Search nature spots..." class="search-input">
+        </div>
+    </div>
+
+    <!-- Nature Grid -->
+    <div class="nature-grid" id="natureGrid">
+        <div class="loading-spinner">🌀 Loading nature's wonders...</div>
+    </div>
+
+    <!-- Nature Detail Modal -->
+    <div id="natureModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Eco Tip Banner -->
+    <div class="eco-tip">
+        <span class="eco-icon">🌿</span>
+        <p><strong>Leave No Trace:</strong> Nepal's nature is fragile. Carry out what you carry in. Stay on trails. Respect wildlife.</p>
+        <span class="eco-icon">🦏</span>
+    </div>
+
+    <footer>
+        <p>✌ Sensenepal — Your Nepal Journey Starts Here ✌</p>
+        <p>Nature does not hurry, yet everything is accomplished. — Lao Tzu</p>
+    </footer>
+
+    <!-- Auth Modals (same as before) -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content"><span class="close">&times;</span><h3>Join the Journey</h3><form id="signupForm"><input type="text" placeholder="Full Name" id="fullname" required><input type="email" placeholder="Email" id="email" required><input type="password" placeholder="Password" id="password" required><button type="submit" class="btn-primary">Sign Up</button></form></div>
+    </div>
+    <div id="loginModal" class="modal">
+        <div class="modal-content"><span class="close">&times;</span><h3>Welcome Back</h3><form id="loginForm"><input type="email" placeholder="Email" id="loginEmail" required><input type="password" placeholder="Password" id="loginPassword" required><button type="submit" class="btn-primary">Login</button></form></div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/nature.js"></script>
+</body>
+</html>
